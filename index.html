@@ -1,0 +1,1279 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAK0SURBVEjHvZZNaBNBFMf/s5tsNklNk5I0NmJra7VaFRGLiBcRvCh48qIg9OBB8KIeBDyIZ8GTHgQRPIh4EKoIIoKCWpQWpKhUW8XYNqGpTZo0X7vZ3dnxsEmaNtlEqv7hsTPvzfzezLz3ZoH/LAKg8HT8E8ePx8vVc1qtgAJOXMpKQ2OdyDQm+YQ3LY3HSuJEAR//Ck60gAJCJOpBvL7j+PbZIk8EIJVDXr2A+wC6rOPQmEQPV0MqLzk1HjlnAsz/bwDPAXgLcGxeAIxNXADJdYC+KHhJKv+eFRMGDwHuJXC8v0Z8Uq1g6uNoLJavqNQHeFYGHq4FvLLJz1UBYGxiDSChgJT0AuoOARwPIv7cTHnFX/Fg7B6O9gEmn5yLn2lmUKt1/Hh8eA2AawFKANwFsPE/AKwDmH5W0Y37AO1lT7iMU7dOnxvHq5tDnYB5TDk2DngJMPlfADBH9ydG3EWAmqJrrU/Pwo2BDDZ7dLjtSPsAjpQANP0LgKlppwrASwCt/wLAFoB7E3xt7DzA8/8IoBwQqpKCzWYcADhcBGEaYHqtzQDeAhxZCaDpQb++r4UjFGMXw/eLxvMhALgM8B6AOsD/DYAS/W67sPH0EADJfgG4O3A6VQ+QKDVhdUwB6JdyDwC0LQCk7N/D8fEOAD5aNQYARitJOQqQCQDr/xMAIYD0AvI7AC4CnPkPAL4C0g2Z9wxAvxwAwQVEKE8YGqsH0ALQAkDiPwFQB9hSArAZNPpfACrJ1bwigPEvgHAtwL1VAlgJsO8ngDoAQ+UAXwFuA+jeegHNAqxfBcAmAP1VIBsA9v4HAEHAVoD2FQBY+S8AMRC9AQBYfj0AF/4CgCaAjQCm/gJAC0DH/+wI7gCw8C8ArATwexVIDKB/z0IAk/8BwHqAuQD+AnT8BeC9AKkAAAAASUVORK5CYII=">
+    <title>Aurora</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome from CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css">
+
+    <!-- Eruda for mobile dev tools -->
+    <script src="https://cdn.jsdelivr.net/npm/eruda@3.4.3/eruda.min.js"></script>
+
+    <meta name="title" content="Infamous">
+    <meta name="description" content="A state of the art unblocked games website. Clean, customizable, and powerful.">
+    <meta name="robots" content="index, nofollow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="English">
+    <meta name="author" content="Infamous Team">
+
+    <!-- Base path configuration for unpkg -->
+    <script>
+        const INFAMOUS_BASE = (function() {
+            const path = window.location.pathname;
+            const match = path.match(/^(\/[^\/]+@[^\/]+\/|\/[^\/]+\/)/);
+            return match ? match[1] : '/';
+        })();
+        window.INFAMOUS_BASE = INFAMOUS_BASE;
+    </script>
+
+    <!-- Embedded CSS: colors.css (default theme - Monochrome) -->
+    <style id="theme-default">
+:root {
+    --bg: #0a0a0a;
+    --bg-2: #141414;
+    --bg-3: #1e1e1e;
+    --bg-4: #2a2a2a8c;
+    --bg-5: #050505;
+    --border: #ffffff20;
+    --border-2: #ffffff15;
+    --border-3: #ffffff10;
+    --border-4: #ffffff08;
+    --text: #a0a0a0;
+    --bright-text: #ffffff;
+    --accent: #ffffff;
+    --accent-2: #888888;
+}
+#reset-theme { display: none !important; }
+    </style>
+
+    <!-- Theme CSS variables (all themes embedded) -->
+    <style id="theme-styles">
+/* void */
+[data-theme="void"] {
+    --bg: #0c0c0c; --bg-2: #131313; --bg-3: #272727; --bg-4: #5252528c; --bg-5: #000000;
+    --border: #ebe3d5c7; --border-2: #ebe3d570; --border-3: #e0e0e030; --border-4: #b4b4b41a;
+    --text: #c2c2c2; --bright-text: #ffffff; --accent: #ffffff; --accent-2: #adadad;
+}
+/* ocean */
+[data-theme="ocean"] {
+    --bg: #0a1828; --bg-2: #1a2f42; --bg-3: #2a4562; --bg-4: #3d5f7f8c; --bg-5: #050f18;
+    --border: #d0e8f2c7; --border-2: #d0e8f270; --border-3: #d0e8f230; --border-4: #d0e8f21a;
+    --text: #b8cfe0; --bright-text: #ffffff; --accent: #4fc3f7; --accent-2: #3a6ddb;
+}
+/* forest */
+[data-theme="forest"] {
+    --bg: #0f2215; --bg-2: #1e3f29; --bg-3: #29573c; --bg-4: #41855d8c; --bg-5: #0b1a11;
+    --border: #d5ebd8c7; --border-2: #d5ebd870; --border-3: #d5ebd830; --border-4: #d5ebd81a;
+    --text: #b8c9bc; --bright-text: #ffffff; --accent: #58e282; --accent-2: #4ac48b;
+}
+/* ember */
+[data-theme="ember"] {
+    --bg: #220f0f; --bg-2: #3f1e1e; --bg-3: #572929; --bg-4: #85414f8c; --bg-5: #1a0b0b;
+    --border: #ebd5d5c7; --border-2: #ebd5d570; --border-3: #ebd5d530; --border-4: #ebd5d51a;
+    --text: #c9b8b8; --bright-text: #ffffff; --accent: #e25858; --accent-2: #c4674a;
+}
+/* midnight */
+[data-theme="midnight"] {
+    --bg: #0d0d1a; --bg-2: #1a1a2f; --bg-3: #252542; --bg-4: #3a3a5f8c; --bg-5: #080810;
+    --border: #d8d8e8c7; --border-2: #d8d8e870; --border-3: #d8d8e830; --border-4: #d8d8e81a;
+    --text: #b8b8d0; --bright-text: #ffffff; --accent: #7a7aff; --accent-2: #9f66e0;
+}
+/* dunes */
+[data-theme="dunes"] {
+    --bg: #221a0f; --bg-2: #3f311e; --bg-3: #574429; --bg-4: #856a418c; --bg-5: #1a140b;
+    --border: #ebe3d5c7; --border-2: #ebe3d570; --border-3: #ebe3d530; --border-4: #ebe3d51a;
+    --text: #c9c0b8; --bright-text: #ffffff; --accent: #e2a058; --accent-2: #c47b4a;
+}
+/* lavendar */
+[data-theme="lavendar"] {
+    --bg: #1a0f22; --bg-2: #2f1e3f; --bg-3: #3d2957; --bg-4: #5f41858c; --bg-5: #140b1a;
+    --border: #e3d5ebc7; --border-2: #e3d5eb70; --border-3: #e3d5eb30; --border-4: #e3d5eb1a;
+    --text: #c0b8c9; --bright-text: #ffffff; --accent: #a558e2; --accent-2: #7f4ac4;
+}
+/* coral */
+[data-theme="coral"] {
+    --bg: #22120f; --bg-2: #3f241e; --bg-3: #573329; --bg-4: #85534f8c; --bg-5: #1a0e0b;
+    --border: #ebe0d5c7; --border-2: #ebe0d570; --border-3: #ebe0d530; --border-4: #ebe0d51a;
+    --text: #c9beb8; --bright-text: #ffffff; --accent: #e27858; --accent-2: #c4634a;
+}
+/* golden */
+[data-theme="golden"] {
+    --bg: #22150f; --bg-2: #3f281e; --bg-3: #573829; --bg-4: #85594f8c; --bg-5: #1a100b;
+    --border: #ebe6d5c7; --border-2: #ebe6d570; --border-3: #ebe6d530; --border-4: #ebe6d51a;
+    --text: #c9c2b8; --bright-text: #ffffff; --accent: #e2b458; --accent-2: #c49c4a;
+}
+/* lime */
+[data-theme="lime"] {
+    --bg: #181c0f; --bg-2: #2d331e; --bg-3: #3f4829; --bg-4: #5e6c418c; --bg-5: #12150b;
+    --border: #e3e8d5c7; --border-2: #e3e8d570; --border-3: #e3e8d530; --border-4: #e3e8d51a;
+    --text: #c0c5b8; --bright-text: #ffffff; --accent: #a5e258; --accent-2: #8ec44a;
+}
+/* magenta */
+[data-theme="magenta"] {
+    --bg: #220f1e; --bg-2: #3f1e37; --bg-3: #57294b; --bg-4: #85417a8c; --bg-5: #1a0b16;
+    --border: #ebd5e6c7; --border-2: #ebd5e670; --border-3: #ebd5e630; --border-4: #ebd5e61a;
+    --text: #c0b8c4; --bright-text: #ffffff; --accent: #e258d2; --accent-2: #c44ab8;
+}
+/* neon */
+[data-theme="neon"] {
+    --bg: #1a1a1a; --bg-2: #2e2e2e; --bg-3: #424242; --bg-4: #5a5a5a8c; --bg-5: #121212;
+    --border: #e0e0e0c7; --border-2: #e0e0e070; --border-3: #e0e0e030; --border-4: #e0e0e01a;
+    --text: #c0c0c0; --bright-text: #ffffff; --accent: #00e5ff; --accent-2: #00c7e0;
+}
+/* royal blue */
+[data-theme="royal blue"] {
+    --bg: #0f1622; --bg-2: #1e273f; --bg-3: #293757; --bg-4: #415085; --bg-5: #0b111a;
+    --border: #d5dcebc7; --border-2: #d5dceb70; --border-3: #d5dceb30; --border-4: #d5dceb1a;
+    --text: #b8bfc9; --bright-text: #ffffff; --accent: #587ae2; --accent-2: #4a66c4;
+}
+/* sea */
+[data-theme="sea"] {
+    --bg: #0f1a22; --bg-2: #1e2f3f; --bg-3: #294257; --bg-4: #415d858c; --bg-5: #0b1419;
+    --border: #d5dfebc7; --border-2: #d5dfeb70; --border-3: #d5dfeb30; --border-4: #d5dfeb1a;
+    --text: #b8c3c9; --bright-text: #ffffff; --accent: #58c8e2; --accent-2: #4aadc4;
+}
+/* violet */
+[data-theme="violet"] {
+    --bg: #1f0f22; --bg-2: #381e3f; --bg-3: #4d2957; --bg-4: #6e41858c; --bg-5: #170b1a;
+    --border: #e8d5ebc7; --border-2: #e8d5eb70; --border-3: #e8d5eb30; --border-4: #e8d5eb1a;
+    --text: #c4b8c9; --bright-text: #ffffff; --accent: #d258e2; --accent-2: #b84ac4;
+}
+/* mint */
+[data-theme="mint"] {
+    --bg: #0f221c; --bg-2: #1e3f35; --bg-3: #29574a; --bg-4: #41856f8c; --bg-5: #0b1a15;
+    --border: #d5ebe3c7; --border-2: #d5ebe370; --border-3: #d5ebe330; --border-4: #d5ebe31a;
+    --text: #b8c9c3; --bright-text: #ffffff; --accent: #58e2b4; --accent-2: #4ac0c4;
+}
+    </style>
+
+    <!-- Main index.css embedded -->
+    <style>
+html, body { margin: 0; width: 100%; height: 100%; color: var(--text); background-color: var(--bg-5); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+/* Floating Side Navigation */
+.side-nav { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 100; }
+.nav-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; background: rgba(15, 15, 15, 0.6); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+.nav-item { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; color: rgba(255, 255, 255, 0.5); text-decoration: none; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; position: relative; }
+.nav-item:hover { background: rgba(255, 255, 255, 0.08); color: #fff; transform: scale(1.1); }
+.nav-item i { font-size: 19px; }
+.nav-item[data-tooltip]:hover::after { content: attr(data-tooltip); position: absolute; left: 55px; background: rgba(0, 0, 0, 0.9); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 12px; white-space: nowrap; pointer-events: none; opacity: 1; transform: translateX(0); transition: all 0.2s ease; }
+.nav-item[data-tooltip]::after { content: attr(data-tooltip); position: absolute; left: 45px; opacity: 0; transform: translateX(-10px); transition: all 0.2s ease; }
+.nav-divider { width: 24px; height: 1px; background: rgba(255, 255, 255, 0.08); margin: 4px 0; }
+
+/* Hero Section */
+#homeContent { position: fixed; text-align: center; top: 45%; left: 50%; transform: translate(-50%, -50%); z-index: 1; }
+.hero-section { margin-bottom: 40px; }
+.hero-title { font-size: 72px; font-weight: 600; letter-spacing: -2px; color: #fff; margin: 0; text-shadow: 0 0 80px rgba(255, 255, 255, 0.3); }
+.hero-subtitle { font-size: 16px; color: rgba(255, 255, 255, 0.4); margin-top: 12px; font-weight: 400; letter-spacing: 0.5px; }
+
+/* Search Box */
+.search-wrapper { margin-top: 32px; }
+.search-box { display: flex; align-items: center; gap: 12px; padding: 16px 24px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; width: 420px; transition: all 0.3s ease; }
+.search-box:focus-within { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.15); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.03); }
+.search-icon { color: rgba(255, 255, 255, 0.3); font-size: 18px; }
+#homesearch { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 15px; font-family: inherit; }
+#homesearch::placeholder { color: rgba(255, 255, 255, 0.3); }
+.search-loader { display: flex; align-items: center; }
+.search-loader i { color: rgba(255, 255, 255, 0.4); font-size: 18px; animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Status Bar */
+.status-bar { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 24px; }
+.status-dot { width: 6px; height: 6px; background: #4ade80; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.status-text { font-size: 13px; color: rgba(255, 255, 255, 0.35); }
+
+/* Legacy support */
+.hcontainer { display: flex; flex-direction: row; }
+#contentFrame { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 1; }
+.settings-container, .chat-container { background: color-mix(in srgb, var(--bg) 30%, transparent 70%); backdrop-filter: blur(10px); border: 2px solid transparent; box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.15), 0 16px 32px rgba(0, 0, 0, 0.12); border-radius: 25px; color: var(--text); width: 625px; height: 50vh; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 50; transition: 0.25s; padding: 2px; transform-origin: center center; filter: drop-shadow(0 0 15px var(--bg-5)); }
+.version-tag { position: absolute; bottom: 15px; left: 17.5px; font-size: 14px; }
+.settings-sidebar { width: 25%; padding: 2px; position: relative; left: 0; margin: 4px; top: 0; }
+.settings-section { padding: 10px; background: transparent; border-radius: 15px; cursor: pointer; transition: 0.2s; margin: 2px; }
+.settings-section:hover { background: var(--bg-2); }
+.settings-section-active, .settings-section.settings-section-active { background: var(--bg-3) !important; }
+.vflex { display: flex; flex-direction: column; }
+.settings-section i { margin-right: 6px; }
+.settings-content-container { width: 67%; position: absolute; right: 0; top: 4%; margin: 4px; margin-left: 18px; left: 26%; height: 45vh; overflow-y: auto; padding-right: 12px; }
+::-webkit-scrollbar { width: 5px; background: var(--bg-2); border-radius: 34897px; transition: 0.5s; }
+::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 2349876px; }
+.settings-content-container h2 { font-size: 24px; margin-bottom: 7px; font-weight: 550; }
+.settings-content-container p { color: var(--text); font-size: 14px; font-weight: 350; margin-bottom: 7px; }
+.settings-page { display: none; }
+.settings-page.settings-active { display: block; }
+p a { text-decoration: none; position: relative; color: var(--bright-text); text-underline-offset: 2px; text-decoration-thickness: 1px; transition: 0.2s; }
+.settings-hidden { transform: translate(-50%, -50%) scale(.9); opacity: 0; pointer-events: none; transform-origin: center center; }
+.settings-shown { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: all; transform-origin: center center; }
+.blurOverlay { z-index: 1; width: 100%; height: 100vh; position: fixed; top: 0; left: 0; backdrop-filter: blur(3px) brightness(0.75); }
+.browser-container { background: var(--bg-5); width: 100%; height: 100vh; position: fixed; top: 0; left: 0; z-index: 6; transition: 0.2s; opacity: 0; pointer-events: none; }
+.browser-frame { width: 99.25%; height: 88.85vh; position: fixed; top: 100px; left: 50%; transform: translateX(-50%); border-top-left-radius: 15px; border-top-right-radius: 15px; border: 1px var(--bg-4) solid; display: none; z-index: 1000; opacity: 0; pointer-events: none; }
+.browser-frame.active { display: block; opacity: 1; pointer-events: all; }
+.browser-controls { height: 200px; position: fixed; width: 100%; left: 0; }
+.tabs { height: 100px; margin-bottom: -45px; width: 100%; margin-left: 5px; margin-right: 5px; top: 0; left: 0; display: flex; }
+.browser-buttons { height: 100px; width: 100%; flex: 1; justify-content: center; display: inline-block; position: fixed; left: 50%; transform: translateX(-50%); }
+.browser-buttons button { margin-right: 2px; margin-left: 2px; height: 35px; width: 35px; aspect-ratio: 1; padding: 0px; margin-top: 2px; font-size: 15px; border-radius: 50%; transition: 0.2s; cursor: pointer; background: var(--bg-2); border: none; color: var(--text); }
+.browser-buttons button:hover { background: var(--bg-3); }
+.browser-buttons input { background: var(--bg); border-radius: 15px; height: 40px; padding: 5px 20px; width: 90%; transition: 0.2s; margin-left: 10px; margin-right: 10px; color: var(--text); font-family: arial; outline: none; font-size: 14px; border: none; }
+.browser-buttons input:focus { background: var(--bg-2); outline: none; }
+.tab { background: var(--bg); width: 200px; padding: 10px 20px; border-radius: 15px; margin: 5px; transition: 0.2s; height: 43px; cursor: default; }
+.tab span { overflow: hidden; width: 80%; margin-right: -50px; mask-image: linear-gradient(to right, black 70%, transparent 100%); }
+.tab:hover { background: var(--bg-2); }
+.tab.active { background: var(--bg-3); }
+.tab img { width: 24px; height: 24px; margin-right: 5px; margin-left: -5px; }
+.tab .close-btn { font-size: 20px; position: relative; top: 10%; right: -30%; cursor: pointer; transition: 0.2s; }
+.tab .close-btn:hover { color: var(--accent); }
+.newtab { background: var(--bg-2); height: 35px; width: 35px; border-radius: 50%; margin-top: 9px; transition: 0.2s; cursor: pointer; border: none; color: var(--text); }
+.newtab:hover { background: var(--bg-3); }
+.apps-wrapper, .games-wrapper { position: fixed; height: 75vh; width: 900px; padding: 24px; backdrop-filter: blur(16px); background: rgba(10, 10, 10, 0.85); border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5); border-radius: 24px; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: center center; }
+.partners-wrapper { position: fixed; height: 60vh; width: 500px; padding: 15px; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--bg) 30%, transparent 70%); border: 2px solid transparent; box-shadow: 0 0 0 .5px rgba(255, 255, 255, 0.15), 0 16px 32px rgba(0, 0, 0, 0.12); border-radius: 25px; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; transition: 0.2s; transform-origin: center center; }
+.apps-container, .games-container { width: 850px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; padding: 8px; }
+.app { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; height: 140px; width: 100%; margin: 0; padding: 0; overflow: hidden; position: relative; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.app .bg-img { background-size: 50% !important; position: relative !important; background-repeat: no-repeat !important; left: 0 !important; top: 0 !important; width: 100%; height: 70%; z-index: 0; background-position: center; transition: 0.3s; opacity: 0.9; }
+.app .app-title-cont { z-index: 31; transition: 0.2s; position: absolute; left: 0; right: 0; bottom: 0; padding: 12px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); opacity: 1; }
+.app .app-title-cont h2 { font-weight: 500; color: white; font-size: 13px; margin: 0; text-align: center; }
+.app:hover .app-title-cont { background: linear-gradient(transparent, rgba(0,0,0,0.95)); }
+.app:hover .bg-img { opacity: 1; transform: scale(1.1); }
+.app:hover { border-color: rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.06); transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3); }
+.app.partner-square { height: 120px; }
+.panel-header { text-align: center; margin-bottom: 20px; }
+.panel-title { font-size: 28px; font-weight: 600; color: #fff; margin: 0 0 6px 0; letter-spacing: -0.5px; }
+.panel-subtitle { font-size: 14px; color: rgba(255, 255, 255, 0.4); margin: 0; }
+.panel-search { width: 100%; padding: 14px 20px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; color: #fff; font-size: 14px; outline: none; transition: all 0.2s ease; margin-bottom: 20px; box-sizing: border-box; }
+.panel-search:focus { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.15); }
+.panel-search::placeholder { color: rgba(255, 255, 255, 0.3); }
+.panel-grid { height: calc(100% - 140px); overflow-y: auto; }
+button.button { padding: 8px 16px; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--bg-2) 30%, transparent 70%); border: 2px solid transparent; box-shadow: 0 0 0 .5px rgba(255, 255, 255, 0.15), 0 16px 32px rgba(0, 0, 0, 0.12); border: none; border-radius: 15px; color: var(--text); cursor: pointer; transition: 0.2s; margin: 3px; }
+button.button:hover { background: var(--bg-3); }
+#particle-canvas { position: fixed; z-index: 0; opacity: 0.35; left: 0; top: 0; width: 100vw; height: 100vh; pointer-events: none; transition: opacity 0.5s ease; }
+.browser-loading { background: var(--bg); height: 3px; width: 200px; position: relative; transform: translate(-50%, -50%); left: 50%; top: 55%; border-radius: 100px; }
+.browser-loading::after { content: ""; position: absolute; height: 100%; background: var(--accent); left: 0; border-radius: 100px; bottom: 0; width: 100%; animation: browser-loading-lol .75s infinite ease; }
+@keyframes browser-loading-lol { 0% { transform-origin: left; transform: scaleX(0); } 50% { transform-origin: left; transform: scaleX(1); } 50.01% { transform-origin: right; transform: scaleX(1); } 100% { transform-origin: right; transform: scaleX(0); } }
+@keyframes rotationlmao { 0% { rotate: 0deg; } 100% { rotate: 360deg; } }
+.switch { --switch-width: 66px; --switch-height: 34px; --switch-bg: var(--bg-2); --switch-checked-bg: var(--accent); --switch-offset: calc((var(--switch-height) - var(--circle-diameter)) / 2); --switch-transition: all .3s cubic-bezier(0.27, 0.2, 0.25, 1.51); --circle-diameter: 24px; --circle-bg: #fff; --circle-shadow: 1px 1px 2px rgba(146, 146, 146, 0.45); --circle-checked-shadow: -1px 1px 2px rgba(163, 163, 163, 0.45); --circle-transition: var(--switch-transition); --icon-transition: all .2s cubic-bezier(0.27, 0.2, 0.25, 1.51); --icon-cross-color: var(--switch-bg); --icon-cross-size: 6px; --icon-checkmark-color: var(--switch-checked-bg); --icon-checkmark-size: 10px; --effect-width: calc(var(--circle-diameter) / 2); --effect-height: calc(var(--effect-width) / 2 - 1px); --effect-bg: var(--circle-bg); --effect-border-radius: 1px; --effect-transition: all .2s ease-in-out; }
+.switch input { display: none; }
+.switch { display: inline-block; user-select: none; }
+.switch svg { transition: var(--icon-transition); position: absolute; height: auto; }
+.switch .checkmark { width: var(--icon-checkmark-size); color: var(--icon-checkmark-color); transform: scale(0); }
+.switch .cross { width: var(--icon-cross-size); color: var(--icon-cross-color); }
+.slider { box-sizing: border-box; width: var(--switch-width); height: var(--switch-height); background: var(--switch-bg); border-radius: 999px; display: flex; align-items: center; position: relative; transition: var(--switch-transition); cursor: pointer; }
+.circle { width: var(--circle-diameter); height: var(--circle-diameter); background: var(--circle-bg); border-radius: inherit; box-shadow: var(--circle-shadow); display: flex; align-items: center; justify-content: center; transition: var(--circle-transition); z-index: 1; position: absolute; left: var(--switch-offset); }
+.slider::before { content: ""; position: absolute; width: var(--effect-width); height: var(--effect-height); left: calc(var(--switch-offset) + (var(--effect-width) / 2)); background: var(--effect-bg); border-radius: var(--effect-border-radius); transition: var(--effect-transition); }
+.switch input:checked+.slider { background: var(--switch-checked-bg); }
+.switch input:checked+.slider .checkmark { transform: scale(1); }
+.switch input:checked+.slider .cross { transform: scale(0); }
+.switch input:checked+.slider::before { left: calc(100% - var(--effect-width) - (var(--effect-width) / 0) - var(--switch-offset)); }
+.switch input:checked+.slider .circle { left: calc(100% - var(--circle-diameter) - var(--switch-offset)); box-shadow: var(--circle-checked-shadow); }
+#reset-theme { background: red; font-size: 40px; color: white; border-radius: 25px; padding: 10px; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 329486238475324869; cursor: pointer; }
+#gohomeblock { height: 50px; width: 50px; background: color-mix(in srgb, var(--bg) 55%, transparent 45%); position: absolute; right: 15px; top: 15px; font-size: 20px; border-radius: 15px; transition: 0.2s; z-index: 9324768; cursor: pointer; border: 2px solid transparent; display: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15), 0 16px 32px rgba(0, 0, 0, 0.12); }
+#gohomeblock:hover { scale: 1.05; }
+.online-users { position: absolute; left: 50%; bottom: 5px; font-size: 15px; transform: translateX(-50%); opacity: .45; }
+.wispInput { height: 50px; padding: 25px 15px; color: var(--text); background: color-mix(in srgb, var(--bg-2) 50%, transparent 50%); border-radius: 15px; text-align: left !important; width: 300px; margin-right: 5px; outline: none; transition: 0.2s; border: none; }
+.wispInput:focus { background: color-mix(in srgb, var(--bg-2) 90%, transparent 10%); }
+.custom-wisp-input { display: none; margin-top: 10px; }
+.custom-wisp-input.show { display: block; }
+    </style>
+
+    <!-- Toast CSS -->
+    <style>
+.toast-container { position: fixed; bottom: -20px; transform: translateY(96vh); right: 20px; z-index: 2147483647; width: 300px; height: fit-content; }
+.toast { position: absolute; bottom: 0; right: 0; width: calc(100% - 10px); padding: 13px 10px; margin: 5px; border-radius: 13px; font-size: 13px; color: white; font-weight: 350; border: 1.5px solid var(--border-4); transition: transform 0.3s ease, opacity 0.3s ease; display: flex; align-items: center; overflow: hidden; transform-origin: bottom center; scale: 1; }
+.toast.is-hiding { transform: translateY(20px) !important; opacity: 0 !important; transition-timing-function: ease-in; }
+.toast.success, .toast.error, .toast.info { background: linear-gradient(to bottom, color-mix(in srgb, var(--bg-5) 60%, transparent), color-mix(in srgb, var(--bg-5) 60%, transparent)); backdrop-filter: blur(5px); }
+.toast-content { display: flex; align-items: center; flex-grow: 1; }
+.toast i { font-size: 15px; margin-right: 8px; }
+    </style>
+
+    <!-- Dropdown CSS -->
+    <style>
+.transport-selector, .search-engine-selector, .backend-selector, .decoy-selector, .cloak-link-selector, .wisp-selector, .theme-selector, .store-selector { position: relative; width: 98%; max-width: 300px; margin-bottom: 15px; }
+.transport-selected, .search-engine-selected, .backend-selected, .decoy-selected, .cloak-link-selected, .wisp-selected, .theme-selected, .store-selected { background-color: color-mix(in srgb, var(--bg) 30%, transparent 70%); border: 2px solid var(--bg-2); color: #e0e0e0; padding: 10px; border-radius: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.1s ease; }
+.transport-selected:hover, .search-engine-selected:hover, .backend-selected:hover, .decoy-selected:hover, .cloak-link-selected:hover, .wisp-selected:hover, .theme-selected:hover, .store-selected:hover { background-color: var(--bg-3); }
+.transport-selected::after, .search-engine-selected::after, .backend-selected::after, .decoy-selected::after, .cloak-link-selected::after, .wisp-selected::after, .theme-selected::after, .store-selected::after { content: "\f107"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 0.8em; transition: all 0.3s ease; }
+.transport-selected.transport-arrow-active::after, .search-engine-selected.search-engine-arrow-active::after, .backend-selected.backend-arrow-active::after, .decoy-selected.decoy-arrow-active::after, .cloak-link-selected.cloak-link-arrow-active::after, .wisp-selected.wisp-arrow-active::after, .theme-selected.theme-arrow-active::after, .store-selected.store-arrow-active::after { transform: rotate(180deg); }
+.transport-options, .search-engine-options, .backend-options, .decoy-options, .cloak-link-options, .wisp-options, .theme-options, .store-options { position: absolute; top: 100%; margin-top: 5px; left: 0; right: 0; color: #9b9b9b; background-color: color-mix(in srgb, var(--bg) 90%, transparent 10%); backdrop-filter: blur(20px); border: 2px solid var(--bg-2); border-radius: 15px; max-height: 0; text-align: left; overflow-x: hidden; overflow-y: auto; transition: all 0.3s ease; opacity: 0; z-index: 10; padding: 3px 0; }
+.transport-options.transport-show, .search-engine-options.search-engine-show, .backend-options.backend-show, .decoy-options.decoy-show, .cloak-link-options.cloak-link-show, .wisp-options.wisp-show, .theme-options.theme-show, .store-options.store-show { max-height: 400px; opacity: 1; }
+.transport-options div, .search-engine-options div, .backend-options div, .decoy-options div, .cloak-link-options div, .wisp-options div, .theme-options div, .store-options div { padding: 8px; border-radius: 10px; cursor: pointer; width: 98%; margin: 0 auto; transition: all 0.1s ease; }
+.transport-options div:hover, .search-engine-options div:hover, .backend-options div:hover, .decoy-options div:hover, .cloak-link-options div:hover, .wisp-options div:hover, .theme-options div:hover, .store-options div:hover { background-color: var(--bg-3); color: var(--text); }
+    </style>
+</head>
+
+<body>
+    <button id="gohomeblock" onclick="navTo('home?launch=1')">
+        <i class="ri-home-4-line"></i>
+    </button>
+
+    <!-- Floating Side Nav -->
+    <nav class="side-nav">
+        <div class="nav-rail">
+            <a onclick="navTo('home?launch=1')" href="#" class="nav-item" data-tooltip="Home">
+                <i class="ri-home-4-line"></i>
+            </a>
+            <a onclick="toggleGames()" href="#" class="nav-item" data-tooltip="Games">
+                <i class="ri-gamepad-line"></i>
+            </a>
+            <a onclick="toggleApps()" href="#" class="nav-item" data-tooltip="Apps">
+                <i class="ri-apps-line"></i>
+            </a>
+            <a onclick="rSearch('https://cineby.gd')" href="#" class="nav-item" data-tooltip="Watch">
+                <i class="ri-play-circle-line"></i>
+            </a>
+            <div class="nav-divider"></div>
+            <a onclick="toggleSettings()" href="#" class="nav-item" data-tooltip="Settings">
+                <i class="ri-settings-4-line"></i>
+            </a>
+            <a target="_blank" href="https://auroraubg.codehs.me" class="nav-item" data-tooltip="Discord">
+                <i class="ri-discord-line"></i>
+            </a>
+        </div>
+    </nav>
+
+    <div id="homeContent">
+        <div class="hero-section">
+            <h1 class="hero-title">Aurora</h1>
+            <p class="hero-subtitle" id="splash">loading...</p>
+        </div>
+        <div class="search-wrapper">
+            <div class="search-box">
+                <i class="ri-search-line search-icon"></i>
+                <input id="homesearch" disabled autocomplete="off" type="text" placeholder="initializing proxy..." />
+                <div class="search-loader">
+                    <i class="ri-loader-4-line"></i>
+                </div>
+            </div>
+        </div>
+        <div class="status-bar">
+            <span class="status-dot"></span>
+            <span class="status-text"><b id="user-count">0</b> online</span>
+        </div>
+    </div>
+
+    <div class="toast-container fixed right-4 top-4 w-1/4"></div>
+    <div class="toast-container"></div>
+
+    <iframe id="contentFrame"></iframe>
+
+    <div class="settings-container settings-hidden">
+        <div class="container">
+            <div class="settings-sidebar vflex">
+                <div class="settings-section settings-section-active" onclick="switchSettingsPage('general')" data-target="general">
+                    <i class="ri-settings-3-line"></i> General
+                </div>
+                <div class="settings-section" onclick="switchSettingsPage('gaming')" data-target="gaming">
+                    <i class="ri-gamepad-line"></i> Gaming
+                </div>
+                <div class="settings-section" onclick="switchSettingsPage('proxy')" data-target="proxy">
+                    <i class="ri-global-line"></i> Proxy
+                </div>
+                <div class="settings-section" onclick="switchSettingsPage('info')" data-target="info">
+                    <i class="ri-information-line"></i> Info
+                </div>
+            </div>
+            <div class="settings-content-container">
+                <div id="settings-general" class="settings-page settings-active">
+                    <h2>Theme</h2>
+                    <p>The color scheme used across the whole site.</p>
+                    <div class="theme-selector">
+                        <div class="theme-selected"></div>
+                        <div class="theme-options"></div>
+                    </div>
+                    <h2>Background</h2>
+                    <p>Enable or disable animated particle background.</p>
+                    <label class="switch">
+                        <input id="pjs-toggle" checked="" onchange="updatePJS()" type="checkbox">
+                        <div class="slider"><div class="circle"><svg class="cross" viewBox="0 0 365.696 365.696" height="6" width="6" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M243.188 182.86 356.32 69.726c12.5-12.5 12.5-32.766 0-45.247L341.238 9.398c-12.504-12.503-32.77-12.503-45.25 0L182.86 122.528 69.727 9.374c-12.5-12.5-32.766-12.5-45.247 0L9.375 24.457c-12.5 12.504-12.5 32.77 0 45.25l113.152 113.152L9.398 295.99c-12.503 12.503-12.503 32.769 0 45.25L24.48 356.32c12.5 12.5 32.766 12.5 45.247 0l113.132-113.132L295.99 356.32c12.503 12.5 32.769 12.5 45.25 0l15.081-15.082c12.5-12.504 12.5-32.77 0-45.25zm0 0"></path></svg><svg class="checkmark" viewBox="0 0 24 24" height="10" width="10" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M9.707 19.121a.997.997 0 0 1-1.414 0l-5.646-5.647a1.5 1.5 0 0 1 0-2.121l.707-.707a1.5 1.5 0 0 1 2.121 0L9 14.171l9.525-9.525a1.5 1.5 0 0 1 2.121 0l.707.707a1.5 1.5 0 0 1 0 2.121z"></path></svg></div></div>
+                    </label>
+                </div>
+                <div id="settings-gaming" class="settings-page">
+                    <h2>Game Library</h2>
+                    <p>Select which game library to use.</p>
+                    <div class="store-selector">
+                        <div class="store-selected"></div>
+                        <div class="store-options"></div>
+                    </div>
+                    <h2>Note</h2>
+                    <p>Use the proxy to access game sites like Poki, CrazyGames, or CoolMathGames!</p>
+                </div>
+                <div id="settings-proxy" class="settings-page">
+                    <h2>Wisp Server</h2>
+                    <p>Select a wisp server for the proxy connection.</p>
+                    <div class="wisp-selector">
+                        <div class="wisp-selected"></div>
+                        <div class="wisp-options"></div>
+                    </div>
+                    <div id="custom-wisp-container" class="custom-wisp-input">
+                        <p>Enter custom wisp URL:</p>
+                        <div class="hcontainer">
+                            <input class="wispInput" id="customWispInput" type="text" placeholder="wss://domain.tld/wisp/">
+                            <button class="button" onclick="setCustomWisp()">Set</button>
+                        </div>
+                    </div>
+                    <br>
+                    <h2>Backend</h2>
+                    <p>Ultraviolet is the recommended proxy backend.</p>
+                    <div class="backend-selector">
+                        <div class="backend-selected"></div>
+                        <div class="backend-options"></div>
+                    </div>
+                    <h2>Search Engine</h2>
+                    <p>Search engine for the proxy browser.</p>
+                    <div class="search-engine-selector">
+                        <div class="search-engine-selected"></div>
+                        <div class="search-engine-options"></div>
+                    </div>
+                </div>
+                <div id="settings-info" class="settings-page">
+                    <h2>Credits</h2>
+                    <p>
+                        <b>TitaniumNetwork</b> - Ultraviolet <br>
+                        <b>Mercury Workshop</b> - Libcurl and Scramjet <br>
+                        <b>Moxicat</b> - Development <br>
+                    </p>
+                    <h2>Special Thanks</h2>
+                    <p>
+                        This project was built upon and inspired by <b>moxicat</b>, created by <b>moxicat</b>.
+                        Massive thanks and respect to the original developers for their incredible work. <br><br>
+                        <a href=""" target="_blank" style="color: var(--accent); text-decoration: underline;">Join moxi's Discord</a>
+                    </p>
+                    <h2>Moxicat</h2>
+                    <p>A state of the art unblocked games website. Clean, customizable, and powerful.</p>
+                </div>
+            </div>
+            <p class="version-tag">Aurora <a href="#" target="_blank">v1.2.3</a></p>
+        </div>
+    </div>
+
+    <div class="browser-container">
+        <div class="browser-controls">
+            <div class="tabs">
+                <button class="newtab" onclick="newTab()"><i class="ri-add-line"></i></button>
+            </div>
+            <div class="browser-buttons">
+                <div class="hcontainer">
+                    <button onclick="b()"><i class="ri-arrow-left-s-line"></i></button>
+                    <button onclick="f()"><i class="ri-arrow-right-s-line"></i></button>
+                    <button onclick="r()"><i class="ri-refresh-line"></i></button>
+                    <input type="text" id="searchbar" placeholder="search anything...">
+                    <button onclick="full()"><i class="ri-fullscreen-line"></i></button>
+                    <button onclick="launchEruda()"><i class="ri-code-line"></i></button>
+                    <button onclick="hideBrowser()"><i class="ri-home-4-line"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="browser-loading"></div>
+    </div>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="apps-wrapper settings-hidden">
+        <div class="panel-header">
+            <h2 class="panel-title">Apps</h2>
+            <p class="panel-subtitle">Quick access to your favorite sites</p>
+        </div>
+        <input onkeyup="searchApps(this.value)" type="text" placeholder="Search apps..." id="apps-search" class="panel-search">
+        <div class="apps-container panel-grid"></div>
+    </div>
+
+    <div class="games-wrapper settings-hidden">
+        <div class="panel-header">
+            <h2 class="panel-title">Games</h2>
+            <p class="panel-subtitle">Play directly through the proxy</p>
+        </div>
+        <input onkeyup="searchApps(this.value)" type="text" placeholder="Search games..." id="games-search" class="panel-search">
+        <div class="games-container panel-grid"></div>
+    </div>
+
+    <div class="partners-wrapper settings-hidden">
+        <br>
+        <h1 style="text-align: center; font-size: 35px; color: var(--bright-text); font-weight: 500;">Partners</h1>
+        <br>
+        <div class="partner-container h-[83%] overflow-y-scroll w-[475px] flex flex-wrap w-7/8 absolute left-1/2 translate-x-[-50%] justify-center"></div>
+    </div>
+
+    <button id="reset-theme" onclick="resetTheme()">CLICK HERE TO RESET YOUR THEME!</button>
+    <infamousattr version="s1.2.3"></infamousattr>
+
+    <!-- Custom Particle Grid Background -->
+
+    <!-- UV Bundle and Config - Uses INFAMOUS_BASE for path detection -->
+    <script>
+        // Dynamically load scripts with correct base path
+        const base = window.INFAMOUS_BASE || '/';
+        document.write('<script src="' + base + 'uv/uv.bundle.js"><\/script>');
+        document.write('<script src="' + base + 'baremux/index.js"><\/script>');
+    </script>
+    <script>
+    // Set UV config after bundle loads
+    (function() {
+        const base = window.INFAMOUS_BASE || '/';
+        self.__uv$config = {
+            prefix: base + "uv/service/",
+            encodeUrl: Ultraviolet.codec.xor.encode,
+            decodeUrl: Ultraviolet.codec.xor.decode,
+            handler: base + "uv/uv.handler.js",
+            client: base + "uv/uv.client.js",
+            bundle: base + "uv/uv.bundle.js",
+            config: base + "uv/uv.config.js",
+            sw: base + "uv/sw.js",
+        };
+        console.log("[Infamous] UV Config set with base:", base);
+    })();
+    </script>
+
+    <!-- Embedded JavaScript -->
+    <script>
+// Toast system
+document.addEventListener("DOMContentLoaded", function () {
+    let toastContainer = document.querySelector(".toast-container");
+    if (!toastContainer) {
+        toastContainer = document.createElement("div");
+        toastContainer.className = "toast-container";
+        document.body.appendChild(toastContainer);
+    }
+    const activeToasts = new Map();
+    let hoverTimeout;
+    toastContainer.addEventListener("mouseenter", () => {
+        clearTimeout(hoverTimeout);
+        activeToasts.forEach((controller) => controller.pause());
+        updateToastPositions(true);
+    });
+    toastContainer.addEventListener("mouseleave", () => {
+        hoverTimeout = setTimeout(() => {
+            activeToasts.forEach((controller) => controller.start());
+            updateToastPositions(false);
+        }, 100);
+    });
+    const updateToastPositions = (isHovered = false) => {
+        const toasts = Array.from(toastContainer.querySelectorAll(".toast:not(.is-hiding)"));
+        const visibleStackedCount = 5;
+        toasts.forEach((toast, index) => {
+            toast.style.zIndex = toasts.length - index;
+            if (isHovered) {
+                const toastHeight = toast.offsetHeight + 10;
+                toast.style.transform = `translateY(-${index * toastHeight}px) scale(1)`;
+                toast.style.opacity = "1";
+            } else {
+                if (index < visibleStackedCount) {
+                    const scale = 1 - index * 0.05;
+                    const translateY = index * -12;
+                    toast.style.transform = `translateY(${translateY}px) scale(${scale})`;
+                    toast.style.opacity = "1";
+                } else {
+                    const lastVisibleIndex = visibleStackedCount - 1;
+                    const scale = 1 - lastVisibleIndex * 0.05;
+                    const translateY = lastVisibleIndex * -12;
+                    toast.style.transform = `translateY(${translateY}px) scale(${scale})`;
+                    toast.style.opacity = "0";
+                }
+            }
+        });
+    };
+    window.showToast = function (type, message, iconName) {
+        const maxToasts = 5;
+        const currentToasts = toastContainer.querySelectorAll(".toast:not(.is-hiding)");
+        if (currentToasts.length >= maxToasts) {
+            const oldestToast = currentToasts[currentToasts.length - 1];
+            hideToast(oldestToast);
+        }
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`;
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(100%)";
+        const iconClass = iconName || "ri-information-line";
+        const content = document.createElement("div");
+        content.className = "toast-content";
+        content.innerHTML = `<i class="${iconClass}"></i><span>${message}</span>`;
+        toast.appendChild(content);
+        const controller = {
+            id: null, remaining: 6000, startTime: null,
+            pause: function () { if (this.id) { clearTimeout(this.id); this.id = null; this.remaining -= Date.now() - this.startTime; } },
+            start: function () { if (this.id || this.remaining <= 0) return; this.startTime = Date.now(); this.id = setTimeout(() => hideToast(toast), this.remaining); },
+            clear: function () { clearTimeout(this.id); },
+        };
+        activeToasts.set(toast, controller);
+        toastContainer.prepend(toast);
+        setTimeout(() => { updateToastPositions(toastContainer.matches(":hover")); }, 0);
+        controller.start();
+    };
+    function hideToast(toast) {
+        if (!toast || !toast.parentNode || toast.classList.contains("is-hiding")) return;
+        if (activeToasts.has(toast)) { activeToasts.get(toast).clear(); activeToasts.delete(toast); }
+        toast.style.zIndex = "-1";
+        toast.classList.add("is-hiding");
+        toast.addEventListener("transitionend", () => { toast.remove(); }, { once: true });
+        updateToastPositions(toastContainer.matches(":hover"));
+    }
+});
+    </script>
+
+    <script>
+// Splash texts
+const splashes = ["wsp", "unpkg edition!", "make sure to give us a dislike", "#MoxicatTeam", "loading failed: please punch your chromebook", "have fun", "ily <3", "Hi guys welcome back to another video", "67", "valoq is watching you", "stay infamous", "\"i like fish that have bones\" -jolly raimball"];
+const randomSplash = splashes[Math.floor(Math.random() * splashes.length)];
+document.getElementById("splash").innerHTML = randomSplash;
+    </script>
+
+    <script>
+// Theme system
+const savedTheme = localStorage.getItem('infamous_theme') || 'default';
+if (savedTheme !== 'default') {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+}
+    </script>
+
+    <script>
+// Wisp servers list
+const wispServers = [
+    { name: "Infamous 1", url: "wss://learn.artweb.website.cdn.cloudflare.net/wisp/" },
+    { name: "Infamous 2", url: "wss://menu.resolve.bar/wisp/" },
+    { name: "Infamous 3", url: "wss://infamous-wisp.fly.dev/" },
+    { name: "Alu 1", url: "wss://aluu.xyz/wisp/" },
+    { name: "Alu 2", url: "wss://freemathhw.xyz/wisp/" },
+    { name: "Alu 3", url: "wss://canvaslogin.org/wisp/" },
+    { name: "Alu 4", url: "wss://tnlnda.xyz/wisp/" },
+    { name: "Incognito 1", url: "wss://incog.works/wisp/" },
+    { name: "Incognito 2", url: "wss://math.mathpuns.lol/wisp/" },
+    { name: "Incognito 3", url: "wss://math.americahistory.online/wisp/" },
+    { name: "Incognito 4", url: "wss://english.geniuslecture.club/wisp/" },
+    { name: "Definitely Science 1", url: "wss://definitelyscience.com/wisp/" },
+    { name: "Definitely Science 2", url: "wss://onlinegames.ro/wisp/" },
+    { name: "Definitely Science 3", url: "wss://mages.io/wisp/" },
+    { name: "Definitely Science 4", url: "wss://lichology.com/wisp/" },
+    { name: "Anura 1", url: "wss://anura.pro/" },
+    { name: "Anura 2", url: "wss://adoptmy.baby/" },
+    { name: "Anura 3", url: "wss://wallstjournal.click/" },
+    { name: "Anura 4", url: "wss://mexicoon.top/" },
+    { name: "Anura 5", url: "wss://onlineosdev.nl/" },
+    { name: "Anura 6", url: "wss://swordartii.online/" },
+    { name: "Phantom", url: "wss://phantom.lol/wisp/" },
+    { name: "Mercury", url: "wss://wisp.mercurywork.shop/" },
+    { name: "Terbium 1", url: "wss://quantumchemistry.club/wisp/" },
+    { name: "Terbium 2", url: "wss://explorechemistry.online/wisp/" },
+    { name: "Terbium 3", url: "wss://webmath.help/wisp/" },
+    { name: "Radius 1", url: "wss://radiusproxy.app/wisp/" },
+    { name: "Radius 1 (Adblock)", url: "wss://radiusproxy.app/adblock/" },
+    { name: "Radius 2", url: "wss://radiusowski.site/wisp/" },
+    { name: "Radius 2 (Adblock)", url: "wss://radiusowski.site/adblock/" },
+    { name: "Rhw", url: "wss://wisp.rhw.one/" },
+    { name: "Custom URL...", url: "custom" }
+];
+
+const DEFAULT_WISP = "wss://explorechemistry.online/wisp//";
+    </script>
+
+    <script>
+// Dropdown system
+const appSettings = {
+    backend: localStorage.getItem("infamous_backend") || "Ultraviolet",
+    searchEngine: localStorage.getItem("infamous_searchEngine") || "DuckDuckGo",
+    theme: localStorage.getItem("infamous_theme") || "default",
+    store: localStorage.getItem("infamous_gameStore") || "Proxy Games",
+    wispServer: localStorage.getItem("infamous_wispServer") || "Infamous 3",
+};
+
+const searchEngineSelector = document.querySelector(".search-engine-selector");
+const searchEngineSelected = searchEngineSelector?.querySelector(".search-engine-selected");
+const searchEngineOptions = searchEngineSelector?.querySelector(".search-engine-options");
+const backendSelector = document.querySelector(".backend-selector");
+const backendSelected = backendSelector?.querySelector(".backend-selected");
+const backendOptions = backendSelector?.querySelector(".backend-options");
+const themeSelector = document.querySelector(".theme-selector");
+const themeSelected = themeSelector?.querySelector(".theme-selected");
+const themeOptions = themeSelector?.querySelector(".theme-options");
+const storeSelector = document.querySelector(".store-selector");
+const storeSelected = storeSelector?.querySelector(".store-selected");
+const storeOptions = storeSelector?.querySelector(".store-options");
+const wispSelector = document.querySelector(".wisp-selector");
+const wispSelected = wispSelector?.querySelector(".wisp-selected");
+const wispOptions = wispSelector?.querySelector(".wisp-options");
+
+function closeAllSelectors() {
+    document.querySelectorAll(".backend-show, .search-engine-show, .theme-show, .store-show, .wisp-show").forEach((el) =>
+        el.classList.remove("backend-show", "search-engine-show", "theme-show", "store-show", "wisp-show"));
+    document.querySelectorAll(".backend-arrow-active, .search-engine-arrow-active, .theme-arrow-active, .store-arrow-active, .wisp-arrow-active").forEach((el) =>
+        el.classList.remove("backend-arrow-active", "search-engine-arrow-active", "theme-arrow-active", "store-arrow-active", "wisp-arrow-active"));
+}
+
+const allBackendOptions = ["Ultraviolet"];
+const allSearchEngineOptions = ["DuckDuckGo", "Brave", "Google", "Bing"];
+const allThemeOptions = ["default", "void", "ocean", "forest", "ember", "midnight", "dunes", "lavendar", "coral", "golden", "lime", "magenta", "neon", "royal blue", "sea", "violet", "mint"];
+const allStoreOptions = ["Proxy Games"];
+const allWispOptions = wispServers.map(s => s.name);
+
+function createSelector(selectorType, selectedEl, optionsEl, allOptions, currentVal, storageKey, eventName, successMsg) {
+    if (!selectedEl || !optionsEl) return;
+    selectedEl.textContent = currentVal;
+    selectedEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wasOpen = optionsEl.classList.contains(`${selectorType}-show`);
+        closeAllSelectors();
+        if (!wasOpen) {
+            optionsEl.innerHTML = "";
+            allOptions.forEach((optionText) => {
+                if (optionText !== selectedEl.textContent) {
+                    const div = document.createElement("div");
+                    div.textContent = optionText;
+                    div.addEventListener("click", function (e) {
+                        e.stopPropagation();
+                        const val = this.textContent;
+                        selectedEl.textContent = val;
+                        const storageVal = storageKey === "infamous_backend" ? val.toLowerCase() : val;
+                        appSettings[storageKey] = storageVal;
+                        localStorage.setItem(storageKey, storageVal);
+                        closeAllSelectors();
+                        if (eventName) document.dispatchEvent(new CustomEvent(eventName, { detail: storageVal }));
+                        if (successMsg) showToast("success", successMsg, "ri-check-line");
+                    });
+                    optionsEl.appendChild(div);
+                }
+            });
+            optionsEl.classList.add(`${selectorType}-show`);
+            selectedEl.classList.add(`${selectorType}-arrow-active`);
+        }
+    });
+}
+
+createSelector("search-engine", searchEngineSelected, searchEngineOptions, allSearchEngineOptions, appSettings.searchEngine, "infamous_searchEngine", null, "Search Engine updated!");
+createSelector("backend", backendSelected, backendOptions, allBackendOptions, appSettings.backend, "infamous_backend", "backendUpdated", "Backend updated!");
+createSelector("theme", themeSelected, themeOptions, allThemeOptions, appSettings.theme, "infamous_theme", "themeUpdated", "Theme updated! Refresh to see changes.");
+createSelector("store", storeSelected, storeOptions, allStoreOptions, appSettings.store, "infamous_gameStore", "storeUpdated", "Store updated!");
+
+// Wisp selector with special handling
+if (wispSelected && wispOptions) {
+    wispSelected.textContent = appSettings.wispServer;
+    wispSelected.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wasOpen = wispOptions.classList.contains("wisp-show");
+        closeAllSelectors();
+        if (!wasOpen) {
+            wispOptions.innerHTML = "";
+            allWispOptions.forEach((optionText) => {
+                if (optionText !== wispSelected.textContent) {
+                    const div = document.createElement("div");
+                    div.textContent = optionText;
+                    div.addEventListener("click", function (e) {
+                        e.stopPropagation();
+                        const val = this.textContent;
+                        wispSelected.textContent = val;
+                        appSettings.wispServer = val;
+                        localStorage.setItem("infamous_wispServer", val);
+                        closeAllSelectors();
+
+                        // Handle custom URL
+                        const customContainer = document.getElementById("custom-wisp-container");
+                        if (val === "Custom URL...") {
+                            customContainer.classList.add("show");
+                        } else {
+                            customContainer.classList.remove("show");
+                            const server = wispServers.find(s => s.name === val);
+                            if (server && server.url !== "custom") {
+                                localStorage.setItem("infamous_wispUrl", server.url);
+                                showToast("success", "Wisp server updated! Refresh to apply.", "ri-check-line");
+                            }
+                        }
+                    });
+                    wispOptions.appendChild(div);
+                }
+            });
+            wispOptions.classList.add("wisp-show");
+            wispSelected.classList.add("wisp-arrow-active");
+        }
+    });
+}
+
+function setCustomWisp() {
+    const input = document.getElementById("customWispInput");
+    const url = input.value.trim();
+    if (!url) { showToast("error", "URL cannot be empty!", "ri-close-circle-line"); return; }
+    if (!url.endsWith("/")) { showToast("error", "URL must end with /", "ri-close-circle-line"); return; }
+    if (!url.startsWith("wss://") && !url.startsWith("ws://")) { showToast("error", "Must start with ws(s)://", "ri-close-circle-line"); return; }
+    localStorage.setItem("infamous_wispUrl", url);
+    showToast("success", "Custom wisp URL set! Refresh to apply.", "ri-check-line");
+}
+
+document.addEventListener("themeUpdated", (e) => {
+    const theme = e.detail ?? "default";
+    if (theme !== "default") {
+        document.documentElement.setAttribute('data-theme', theme);
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+    }
+});
+    </script>
+
+    <script>
+// Browser functions
+let aTab = 0;
+let tabCounter = 1;
+let bTabs = [];
+const wispUrl = localStorage.getItem("infamous_wispUrl") || DEFAULT_WISP;
+let searchE = "https://duckduckgo.com/search?q=";
+const se = localStorage.getItem("infamous_searchEngine") || "DuckDuckGo";
+if (se === "Bing") searchE = "https://bing.com/search?q=";
+else if (se === "Google") searchE = "https://google.com/search?q=";
+else if (se === "Brave") searchE = "https://search.brave.com/search?q=";
+
+let connection;
+// Use local paths with INFAMOUS_BASE for universal compatibility
+const BAREMUX_WORKER = INFAMOUS_BASE + "baremux/worker.js";
+const LIBCURL_TRANSPORT = INFAMOUS_BASE + "libcurl/index.mjs";
+
+(async () => {
+    try {
+        console.log("[Infamous] Initializing BareMux with base:", INFAMOUS_BASE);
+        console.log("[Infamous] Wisp URL:", wispUrl);
+        console.log("[Infamous] BareMux worker:", BAREMUX_WORKER);
+        console.log("[Infamous] Libcurl transport:", LIBCURL_TRANSPORT);
+        connection = new BareMux.BareMuxConnection(BAREMUX_WORKER);
+        await connection.setTransport(LIBCURL_TRANSPORT, [{ wisp: wispUrl }]);
+        console.log("[Infamous] BareMux transport set successfully");
+    } catch(e) { console.error("[Infamous] BareMux init error:", e); }
+})();
+
+function newTab() {
+    const tabCont = document.querySelector(".tabs");
+    const nTab = { id: tabCounter++, title: "New Tab", url: "", history: [], historyIndex: -1 };
+    bTabs.push(nTab);
+    if (!tabCont) return;
+    const ntBtn = document.querySelector(".newtab");
+    const tabElement = document.createElement("div");
+    tabElement.classList.add("tab", "hcontainer");
+    tabElement.dataset.tabId = nTab.id;
+    tabElement.innerHTML = `<span>New Tab</span><i class="ri-close-line close-btn"></i>`;
+    tabElement.addEventListener("click", (e) => { if (!e.target.closest(".close-btn")) switchTab(nTab.id); });
+    tabElement.querySelector(".close-btn").addEventListener("click", (e) => { e.stopPropagation(); closeTab(nTab.id); });
+    tabCont.insertBefore(tabElement, ntBtn);
+    const tabFrame = document.createElement("iframe");
+    tabFrame.classList.add("viewframe", "browser-frame");
+    tabFrame.dataset.frameId = nTab.id;
+    tabFrame.setAttribute("allowfullscreen", "true");
+    tabFrame.srcdoc = '<html><body style="background:#1a0b11;color:white;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;"><h1>New Tab</h1></body></html>';
+    document.body.appendChild(tabFrame);
+    switchTab(nTab.id);
+}
+
+function switchTab(tId) {
+    aTab = tId;
+    document.querySelectorAll(".tab").forEach((tab) => { tab.classList.toggle("active", parseInt(tab.dataset.tabId) === tId); });
+    document.querySelectorAll(".viewframe").forEach((frame) => { frame.classList.toggle("active", parseInt(frame.dataset.frameId) === tId); });
+    const cTab = bTabs.find((t) => t.id === tId);
+    if (cTab) { const input = document.getElementById("searchbar"); if (input) input.value = cTab.url; }
+}
+
+function closeTab(tId) {
+    if (bTabs.length === 1) { showToast("error", "Cannot close last tab!", "ri-close-circle-line"); return; }
+    const tIndex = bTabs.findIndex((t) => t.id === tId);
+    if (tIndex === -1) return;
+    bTabs.splice(tIndex, 1);
+    document.querySelector(`.tab[data-tab-id="${tId}"]`)?.remove();
+    document.querySelector(`.viewframe[data-frame-id="${tId}"]`)?.remove();
+    if (aTab === tId) { const newATab = bTabs[Math.max(0, tIndex - 1)]; if (newATab) switchTab(newATab.id); }
+}
+
+function nav(i) {
+    console.log("[Infamous] nav() called with input:", i);
+    if (!i.trim()) return;
+    let url = i.trim();
+    if (!url.includes(".") || url.includes(" ")) { url = searchE + encodeURIComponent(url); }
+    else { if (!url.startsWith("http://") && !url.startsWith("https://")) { url = "https://" + url; } }
+    console.log("[Infamous] Navigating to URL:", url);
+    const cTab = bTabs.find((t) => t.id === aTab);
+    if (!cTab) { console.error("[Infamous] No active tab found!"); return; }
+    cTab.history.push(url);
+    cTab.historyIndex++;
+    cTab.url = url;
+    console.log("[Infamous] __uv$config:", __uv$config);
+    let fUrl = __uv$config.prefix + __uv$config.encodeUrl(url);
+    console.log("[Infamous] Final proxied URL:", fUrl);
+    go(fUrl);
+}
+
+async function go(u) {
+    console.log("[Infamous] go() called with URL:", u);
+    try {
+        if (connection) {
+            const transport = await connection.getTransport();
+            console.log("[Infamous] Current transport:", transport);
+            if (!transport) {
+                console.log("[Infamous] Setting transport...");
+                await connection.setTransport(LIBCURL_TRANSPORT, [{ wisp: wispUrl }]);
+            }
+        } else {
+            console.error("[Infamous] No connection object!");
+        }
+    } catch(e) {
+        console.error("[Infamous] Transport error:", e);
+    }
+    const cTab = bTabs.find((t) => t.id === aTab);
+    const viewframe = document.querySelector(`.viewframe[data-frame-id="${aTab}"]`);
+    if (!viewframe) { console.error("[Infamous] No viewframe found for tab:", aTab); return; }
+    const ubar = document.getElementById("searchbar");
+    const tabEl = document.querySelector(`.tab[data-tab-id="${aTab}"]`);
+    if (tabEl) { const titleEl = tabEl.querySelector("span"); if (titleEl) titleEl.textContent = "Loading..."; }
+    if (ubar && cTab) ubar.value = cTab.url;
+    try {
+        console.log("[Infamous] Setting viewframe.src to:", u);
+        // Remove srcdoc so src takes effect
+        viewframe.removeAttribute("srcdoc");
+        viewframe.src = u;
+        viewframe.onerror = (e) => {
+            console.error("[Infamous] Frame error:", e);
+        };
+        viewframe.onload = () => {
+            console.log("[Infamous] Frame loaded, checking content...");
+            try {
+                const title = viewframe.contentDocument?.title || (cTab ? new URL(cTab.url).hostname : "Tab");
+                console.log("[Infamous] Frame title:", title);
+                if (tabEl) { const titleEl = tabEl.querySelector("span"); if (titleEl) titleEl.textContent = title; }
+            } catch (e) {
+                console.log("[Infamous] Cross-origin frame, using hostname");
+                if (tabEl && cTab) { const titleEl = tabEl.querySelector("span"); if (titleEl) titleEl.textContent = new URL(cTab.url).hostname; }
+            }
+        };
+    } catch (e) { console.error("[Infamous] go() error:", e); showToast("error", "Error loading page", "ri-close-circle-line"); }
+}
+
+function b() { const cTab = bTabs.find((t) => t.id === aTab); if (!cTab || cTab.historyIndex <= 0) return; cTab.historyIndex--; const u = cTab.history[cTab.historyIndex]; cTab.url = u; go(__uv$config.prefix + __uv$config.encodeUrl(u)); }
+function f() { const cTab = bTabs.find((t) => t.id === aTab); if (!cTab || cTab.historyIndex >= cTab.history.length - 1) return; cTab.historyIndex++; const u = cTab.history[cTab.historyIndex]; cTab.url = u; go(__uv$config.prefix + __uv$config.encodeUrl(u)); }
+function r() { const viewframe = document.querySelector(`.viewframe[data-frame-id="${aTab}"]`); if (viewframe) viewframe.src = viewframe.src; }
+function full() { const viewframe = document.querySelector(`.viewframe[data-frame-id="${aTab}"]`); viewframe?.requestFullscreen(); }
+function hideBrowser() { const b = document.querySelector(".browser-container"); b.style.opacity = 0; b.style.pointerEvents = "none"; document.querySelectorAll(".viewframe").forEach((frame) => { frame.style.opacity = 0; frame.style.pointerEvents = "none"; }); }
+function launchEruda() { showToast("info", "Launching Eruda...", "ri-information-line"); try { eruda.init(); showToast("success", "Eruda injected", "ri-check-line"); } catch (e) { showToast("error", "Failed to inject Eruda", "ri-close-circle-line"); } }
+
+const inp = document.getElementById("searchbar");
+inp?.addEventListener("keydown", e => { if (e.key === "Enter") nav(inp.value); });
+    </script>
+
+    <script>
+// Apps data (for proxy)
+const appsData = [
+    { name: "Google", url: "https://google.com", img: "https://www.google.com/favicon.ico" },
+    { name: "ChatGPT", url: "https://chatgpt.com", img: "https://chatgpt.com/favicon.ico" },
+    { name: "Discord", url: "https://discord.com/app", img: "https://discord.com/assets/favicon.ico" },
+    { name: "YouTube", url: "https://youtube.com", img: "https://www.youtube.com/favicon.ico" },
+    { name: "Reddit", url: "https://reddit.com", img: "https://www.reddit.com/favicon.ico" },
+    { name: "TikTok", url: "https://tiktok.com", img: "https://www.tiktok.com/favicon.ico" },
+    { name: "Twitch", url: "https://twitch.tv", img: "https://twitch.tv/favicon.ico" },
+    { name: "Spotify", url: "https://open.spotify.com", img: "https://open.spotify.com/favicon.ico" },
+    { name: "Netflix", url: "https://netflix.com", img: "https://netflix.com/favicon.ico" },
+    { name: "Twitter/X", url: "https://x.com", img: "https://abs.twimg.com/favicons/twitter.ico" },
+    { name: "Poki", url: "https://poki.com", img: "https://poki.com/favicon.ico" },
+    { name: "CrazyGames", url: "https://crazygames.com", img: "https://crazygames.com/favicon.ico" },
+    { name: "CoolMathGames", url: "https://coolmathgames.com", img: "https://coolmathgames.com/favicon.ico" },
+    { name: "now.gg", url: "https://now.gg", img: "https://now.gg/favicon.ico" },
+    { name: "GeForce NOW", url: "https://play.geforcenow.com", img: "https://play.geforcenow.com/favicon.ico" },
+    { name: "Crunchyroll", url: "https://crunchyroll.com", img: "https://www.crunchyroll.com/favicons/favicon-32x32.png" },
+];
+
+const gamesData = [
+    { name: "Poki Games", url: "https://poki.com", img: "https://poki.com/favicon.ico" },
+    { name: "CrazyGames", url: "https://crazygames.com", img: "https://crazygames.com/favicon.ico" },
+    { name: "CoolMathGames", url: "https://coolmathgames.com", img: "https://coolmathgames.com/favicon.ico" },
+    { name: "io Games", url: "https://iogames.space", img: "https://iogames.space/favicon.ico" },
+    { name: "Armor Games", url: "https://armorgames.com", img: "https://armorgames.com/favicon.ico" },
+    { name: "Kongregate", url: "https://www.kongregate.com", img: "https://www.kongregate.com/favicon.ico" },
+    { name: "Roblox", url: "https://nowgg.fun/apps/a/19900/b.html", img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALwAAACUCAMAAAAeaLPCAAAAYFBMVEUAAAD////8/Pz4+PjQ0ND09PTu7u6AgICNjY0yMjJXV1dtbW3f39/j4+M7Ozvn5+fHx8cXFxdDQ0O1tbV0dHSXl5ciIiJdXV1OTk6+vr6fn5+mpqYcHBwpKSkJCQmHh4ch3BrbAAAEbElEQVR4nO2c65aqOBCFGwj3CEgSuWjL+7/lYDs94zkNFJBsQ6+V77/LbVGp1E5KPj4cDofD4XA4HA6H49dRyDa1rWE3Vy+sVNyebevYRemN+Lzr5c22lO1430S8SgrbaraRey/4YXTNbCvagPB+wFWd/o4lEP4UP3IScXP8FGqnxY+ErB8OnkLKnxM/EpwqkR84gaoF7c8HUDJ1sa1ympRT4p+/QDS3u22tP5DRKvEPWJLVx3oE/WrtD7hI8uPUoHO3SfxIxERykBrUrkv5PwlKJnLbykfkUqFc/AEhG2wvgGSn9idhlxef1rR/klWehKm8tdNKF4G2eO/RBylpwYs1JrQ/iFiVtG8WfzUlfiSI+HtrUGlQ/BOeFOc39RHGtT+IhMzesA1LiPiRgPVxBt4GNvcGWzgpbPqs7yj3IKDaMyNVfo5ggIrv9zY2qyhrqHiG1O4xqPaVDnAv2JTf4AB34GN3W5O9wYR4qPYbtMqDUz47QcUnUPG7HeA6sA2+gmoPodoNOMAlOqj4GtobeBIq3pgDnAbrCScuRAzCsOsV2w730F7+Tn4/HxTbXU1jpPaPmPz+69i61VLsWtdRAxVPF8pvL/GpeLD1CVTYQ0AyoKfX4EnByy2P4ArV3pBS/g5elgg2e3H4FyE25WkHOBG8WiZilYE5YR0gmfIz9vlS54ruRjlUe0EGsJzfImkTg035mMzeeS9BmxgfWyh1gteQp7PYdviiE7yYXOu2HWAw/2H65hbrAOneYD54Kb03YyctdILXklmDTfmUPuebP1vPyc9ij8poB7gQPNrEYI/KtIJHmpgA2xvoBO9MfhbsAMnt1Z/vDQZSfA/VTgevmg8evdax7TA9LLFgn2kTgx3G0QleQ1b5DnuDSaZ8Od/Y2G6HtYJHPjWwA9QJXk12dBx7cU+7UK7ymRnEgUy5CqqdDt6XfpHIiZ2SfGo+tsrTDvBfJmYQL7Rvt+0AX6SUXLwetDc6JsYAmy9E/ICr7/MnujfApnyz62g7ELJO15gY26fDM/hMDXShwh7Lbxt83kqE1L7GAeqAdYAtVLuHLZSwkbgvwA4QOywBvhBZu73uQ0G1p1DtPvbaW29cnsK6A9Shw87RY0dssA4wh4qPsCmPHZbg2KOy3zwFWpuf9X8B7AAH7OAztlBiUx7bDt9X3F1rgB2J+7hkcc9gqYMtlF8UmRSYCS289gf3c6HMT5+X7xH/JBc8MplC2N7gJ21SMWMphHWAk6RSCSM1KLDz7+pbmyv9uWKwA1zis8g7PYeIHZaguQws3LuEwQ5wHblgm2YQv+Hv/jPsDI8ZxM01qDvOC0GKfOUM4n9g2+GtXOosWe9dwA5wD/dbI9bVILAD3M1FsdLyHaAW51xUp6Ua5GPP+bTJhn5+Djo8SKFcoGji63QfhB2JM8U5raesAPZCxCzZNQr/OHs7wvtiNlAkFf9/G7atZjs32Xf86wG81QEa49zGqgrf7gDNkbbyOK+ocjgcDofD4XA4HI7V/AP+KUFAaWLw2gAAAABJRU5ErkJggg==" },
+];
+
+function loadApps() {
+    const container = document.querySelector(".apps-container");
+    if (!container) return;
+    container.innerHTML = '';
+    appsData.forEach(item => {
+        const el = document.createElement("div");
+        el.classList.add("app");
+        el.onclick = () => { toggleApps(); rSearch(item.url); };
+        el.innerHTML = `<div class="bg-img" style="background-image: url('${item.img}'); background-color: var(--bg-3);"></div><div class="app-title-cont"><h2 class="app-title-h2">${item.name}</h2></div>`;
+        container.appendChild(el);
+    });
+}
+
+function loadGames() {
+    const container = document.querySelector(".games-container");
+    if (!container) return;
+    container.innerHTML = '';
+    gamesData.forEach(item => {
+        const el = document.createElement("div");
+        el.classList.add("app");
+        el.onclick = () => { toggleGames(); rSearch(item.url); };
+        el.innerHTML = `<div class="bg-img" style="background-image: url('${item.img}'); background-color: var(--bg-3);"></div><div class="app-title-cont"><h2 class="app-title-h2">${item.name}</h2></div>`;
+        container.appendChild(el);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => { loadApps(); loadGames(); });
+    </script>
+
+    <script>
+// Settings and UI
+const settingsHolder = document.querySelector(".settings-container");
+const appsHolder = document.querySelector(".apps-wrapper");
+const gamesHolder = document.querySelector(".games-wrapper");
+const partnersHolder = document.querySelector(".partners-wrapper");
+
+function switchSettingsPage(target) {
+    document.querySelectorAll(".settings-page").forEach(page => page?.classList.remove("settings-active"));
+    document.querySelector(`#settings-${target}`)?.classList.add("settings-active");
+    // Update sidebar highlighting - remove class from all, add to target
+    document.querySelectorAll(".settings-section").forEach(section => {
+        section.classList.remove("settings-section-active");
+        section.style.background = "transparent";
+        if (section.dataset.target === target) {
+            section.classList.add("settings-section-active");
+            section.style.background = "var(--bg-3)";
+        }
+    });
+}
+
+function toggleSettings() {
+    if (settingsHolder.classList.contains("settings-hidden")) {
+        [appsHolder, gamesHolder, partnersHolder].forEach(h => { if (h?.classList.contains("settings-shown")) h.classList.replace("settings-shown", "settings-hidden"); });
+        document.querySelectorAll(".blurOverlay").forEach(e => e.remove());
+        const overlay = document.createElement("div");
+        overlay.classList.add("blurOverlay");
+        overlay.onclick = toggleSettings;
+        document.body.appendChild(overlay);
+        settingsHolder.classList.replace("settings-hidden", "settings-shown");
+    } else {
+        settingsHolder.classList.replace("settings-shown", "settings-hidden");
+        document.querySelectorAll(".blurOverlay").forEach(e => e.remove());
+    }
+}
+
+function toggleApps() {
+    if (appsHolder.classList.contains("settings-hidden")) {
+        [settingsHolder, gamesHolder, partnersHolder].forEach(h => { if (h?.classList.contains("settings-shown")) h.classList.replace("settings-shown", "settings-hidden"); });
+        document.querySelectorAll(".blurOverlay").forEach(e => e.remove());
+        const overlay = document.createElement("div");
+        overlay.classList.add("blurOverlay");
+        overlay.onclick = toggleApps;
+        document.body.appendChild(overlay);
+        appsHolder.classList.replace("settings-hidden", "settings-shown");
+    } else {
+        appsHolder.classList.replace("settings-shown", "settings-hidden");
+        document.querySelectorAll(".blurOverlay").forEach(e => e.remove());
+    }
+}
+
+function toggleGames() {
+    if (gamesHolder.classList.contains("settings-hidden")) {
+        [settingsHolder, appsHolder, partnersHolder].forEach(h => { if (h?.classList.contains("settings-shown")) h.classList.replace("settings-shown", "settings-hidden"); });
+        document.querySelectorAll(".blurOverlay").forEach(e => e.remove());
+        const overlay = document.createElement("div");
+        overlay.classList.add("blurOverlay");
+        overlay.onclick = toggleGames;
+        document.body.appendChild(overlay);
+        gamesHolder.classList.replace("settings-hidden", "settings-shown");
+    } else {
+        gamesHolder.classList.replace("settings-shown", "settings-hidden");
+        document.querySelectorAll(".blurOverlay").forEach(e => e.remove());
+    }
+}
+
+function togglePartners() {
+    if (partnersHolder.classList.contains("settings-hidden")) {
+        [settingsHolder, appsHolder, gamesHolder].forEach(h => { if (h?.classList.contains("settings-shown")) h.classList.replace("settings-shown", "settings-hidden"); });
+        document.querySelectorAll(".blurOverlay").forEach(e => e.remove());
+        const overlay = document.createElement("div");
+        overlay.classList.add("blurOverlay");
+        overlay.onclick = togglePartners;
+        document.body.appendChild(overlay);
+        partnersHolder.classList.replace("settings-hidden", "settings-shown");
+    } else {
+        partnersHolder.classList.replace("settings-shown", "settings-hidden");
+        document.querySelectorAll(".blurOverlay").forEach(e => e.remove());
+    }
+}
+
+function searchApps(term) {
+    document.querySelectorAll(".app").forEach((app) => {
+        const title = app.querySelector("h2")?.textContent?.toLowerCase() || "";
+        app.style.display = title.includes(term.toLowerCase()) ? "block" : "none";
+    });
+}
+
+function rSearch(input) {
+    [appsHolder, gamesHolder].forEach(h => { if (h?.classList.contains("settings-shown")) h.classList.replace("settings-shown", "settings-hidden"); });
+    document.querySelectorAll(".blurOverlay").forEach(e => e.remove());
+    let url = input;
+    if (!url.includes(".") || url.includes(" ")) { /* keep as is */ }
+    else if (!url.startsWith("http://") && !url.startsWith("https://")) { url = "https://" + url; }
+    const b = document.querySelector(".browser-container");
+    b.style.opacity = 1;
+    b.style.pointerEvents = "all";
+    document.querySelectorAll(".viewframe").forEach(frame => { frame.style.opacity = 1; frame.style.pointerEvents = "all"; });
+    newTab();
+    nav(url);
+    switchTab(aTab);
+}
+
+function navTo(l) {
+    if (l.includes("home")) {
+        document.querySelector(".side-nav").style.display = "block";
+        setTimeout(() => { document.querySelector(".side-nav").style.opacity = "1"; }, 3);
+        document.getElementById("homeContent").style.display = "block";
+        document.getElementById("gohomeblock").style.display = "none";
+    }
+}
+    </script>
+
+    <script>
+// Service worker registration
+async function registerSW() {
+    if ("serviceWorker" in navigator) {
+        try {
+            await navigator.serviceWorker.register(INFAMOUS_BASE + "uv/sw.js");
+            console.log("UV service worker registered");
+            setTimeout(() => {
+                showToast("success", "Ultraviolet ready!", "ri-check-line");
+                document.querySelector(".search-loader").style.opacity = 0;
+                document.getElementById("homesearch").disabled = false;
+                document.getElementById("homesearch").placeholder = "search anything...";
+            }, 500);
+        } catch (e) {
+            console.error("SW registration failed:", e);
+            showToast("error", "Service worker failed - proxy may not work", "ri-close-circle-line");
+            document.querySelector(".search-loader").style.opacity = 0;
+            document.getElementById("homesearch").disabled = false;
+            document.getElementById("homesearch").placeholder = "search (proxy may be limited)...";
+        }
+    }
+}
+window.addEventListener("load", registerSW);
+    </script>
+
+    <script>
+// Home search
+document.addEventListener("DOMContentLoaded", () => {
+    const homesearch = document.getElementById("homesearch");
+    homesearch?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") rSearch(homesearch.value.trim());
+    });
+});
+    </script>
+
+    <script>
+// Custom Particle Grid Background
+const pjstoggle = document.getElementById("pjs-toggle");
+const pjsIsOn = localStorage.getItem("infamous_particlesOn") ?? "yes";
+let particleAnimation = null;
+
+function updatePJS() {
+    if (pjstoggle.checked) {
+        localStorage.setItem("infamous_particlesOn", "yes");
+        initParticleGrid();
+        showToast("success", "Background enabled!", "ri-check-line");
+    } else {
+        localStorage.setItem("infamous_particlesOn", "no");
+        if (particleAnimation) { cancelAnimationFrame(particleAnimation); particleAnimation = null; }
+        const canvas = document.getElementById("particle-canvas");
+        if (canvas) canvas.style.opacity = "0";
+        showToast("success", "Background disabled!", "ri-check-line");
+    }
+}
+
+if (pjsIsOn === "yes") { pjstoggle.checked = true; } else { pjstoggle.checked = false; }
+
+function initParticleGrid() {
+    const canvas = document.getElementById("particle-canvas");
+    if (!canvas) return;
+    canvas.style.opacity = "1";
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    let mouseX = width / 2, mouseY = height / 2;
+
+    const particles = [];
+    const particleCount = 80;
+    const connectionDistance = 150;
+    const mouseRadius = 200;
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.vx = (Math.random() - 0.5) * 0.5;
+            this.vy = (Math.random() - 0.5) * 0.5;
+            this.radius = Math.random() * 2 + 1;
+        }
+        update() {
+            // Mouse repulsion
+            const dx = this.x - mouseX;
+            const dy = this.y - mouseY;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < mouseRadius) {
+                const force = (mouseRadius - dist) / mouseRadius;
+                this.vx += (dx / dist) * force * 0.2;
+                this.vy += (dy / dist) * force * 0.2;
+            }
+            this.vx *= 0.98;
+            this.vy *= 0.98;
+            this.x += this.vx;
+            this.y += this.vy;
+            if (this.x < 0 || this.x > width) this.vx *= -1;
+            if (this.y < 0 || this.y > height) this.vy *= -1;
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
+            ctx.fill();
+        }
+    }
+
+    for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
+    function connectParticles() {
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < connectionDistance) {
+                    const opacity = (1 - dist / connectionDistance) * 0.3;
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        connectParticles();
+        particleAnimation = requestAnimationFrame(animate);
+    }
+
+    document.addEventListener("mousemove", (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+    window.addEventListener("resize", () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+
+    if (pjsIsOn === "yes") animate();
+}
+
+window.addEventListener("load", initParticleGrid);
+    </script>
+
+    <script>
+// Reset theme
+function resetTheme() {
+    localStorage.setItem("infamous_theme", "default");
+    document.documentElement.removeAttribute('data-theme');
+    window.location.reload();
+}
+    </script>
+</body>
+</html>
